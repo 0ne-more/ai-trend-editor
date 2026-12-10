@@ -77,8 +77,16 @@
   padding-left: 6px;
 }
 
+/* 브리핑(여러 말풍선)은 열 폭을 고정해, 말풍선 폭이 내용 길이에 휘둘리지 않게 한다 */
 .agentColumnWide {
-  max-width: calc(84% + 60px);
+  width: calc(84% + 60px);
+  max-width: none;
+}
+
+/* 시각이 붙는 마지막 말풍선과 폭이 같도록 브리핑의 모든 말풍선이 시각 자리를 비워 둔다.
+   열 폭이 고정된 브리핑에만 적용한다(내용 크기로 정해지는 열에 쓰면 대기 말풍선이 찌그러진다). */
+.agentColumnWide .agentBubble {
+  max-width: calc(100% - 60px);
 }
 
 .agentName {
@@ -104,8 +112,6 @@
 }
 
 .agentBubble {
-  /* 시각이 붙는 마지막 말풍선과 폭이 같도록 모든 말풍선이 시각 자리를 비워 둔다 */
-  max-width: calc(100% - 60px);
   padding: 10px 12px;
   background: var(--surface);
   color: var(--text-primary);

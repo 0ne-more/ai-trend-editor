@@ -8,6 +8,11 @@ import { formatScrollChip } from "@/lib/time/kst";
 export const SCROLL_CHIP_HIDE_MS = 800;
 // 자동 스크롤 직후 무시할 시간. 부드러운 스크롤은 더 오래 이어지므로 길게 잡는다.
 const PROGRAMMATIC_GRACE_MS = { auto: 400, smooth: 1200 } as const;
+// 맨 아래에 붙어 있으면(새 말풍선을 따라가는 중) 과거 대화를 보는 것이 아니므로 칩을 띄우지 않는다.
+const BOTTOM_THRESHOLD_PX = 48;
+
+const isAtBottom = (el: HTMLElement): boolean =>
+  el.scrollHeight - el.scrollTop - el.clientHeight <= BOTTOM_THRESHOLD_PX;
 
 function firstVisibleIso(container: HTMLElement, topInset: number): string | null {
   const top = container.getBoundingClientRect().top + topInset;
@@ -30,7 +35,7 @@ export function useScrollDateChip(scrollRef: React.RefObject<HTMLElement | null>
   const handleScroll = useCallback(() => {
     const el = scrollRef.current;
     if (!el || Date.now() < ignoreUntil.current) return;
-    if (el.scrollHeight <= el.clientHeight) return;
+    if (el.scrollHeight <= el.clientHeight || isAtBottom(el)) return;
     const iso = firstVisibleIso(el, topInset);
     if (!iso) return;
     setLabel(formatScrollChip(iso));
