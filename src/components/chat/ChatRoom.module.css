@@ -1,0 +1,150 @@
+/* 채팅방 틀: 모바일 전체 폭, 데스크톱은 가운데 최대 640px */
+.room {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  max-width: var(--room-max-width);
+  margin: 0 auto;
+  background: var(--chat-bg);
+  overflow: hidden;
+}
+
+@media (min-width: 641px) {
+  .room {
+    box-shadow: 0 0 0 1px rgba(31, 58, 77, 0.08);
+  }
+}
+
+/* 반투명 헤더: 평소엔 배경과 같은 색으로 보이고, 대화가 지나갈 때만 흐려 보인다 */
+.header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 10;
+  height: calc(var(--header-height) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--glass-header);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+
+.headerTitle {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 22px;
+  letter-spacing: -0.2px;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-top: calc(var(--header-height) + env(safe-area-inset-top) + 8px);
+  display: flex;
+  flex-direction: column;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(30, 45, 55, 0.35) transparent;
+}
+
+.scroller::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scroller::-webkit-scrollbar-thumb {
+  background: rgba(30, 45, 55, 0.35);
+  border-radius: 4px;
+}
+
+.messageList {
+  list-style: none;
+  margin: 0;
+  padding: 0 var(--edge);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.messageItem {
+  display: block;
+}
+
+/* 날짜 칩: 앞뒤 12px(목록 gap) */
+.dateItem {
+  display: flex;
+  justify-content: center;
+}
+
+.dateChip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--date-chip-bg);
+  color: var(--date-chip-text);
+  font-size: 12.5px;
+  line-height: 17px;
+}
+
+/* 첫 방문 안내 */
+.intro {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 24px 28px;
+  text-align: center;
+}
+
+.introTitle {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 22px;
+}
+
+.introText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 21px;
+  color: var(--text-secondary);
+  word-break: keep-all;
+}
+
+/* 스크롤 중 우측 작은 날짜 칩: 본문을 가리지 않고 터치를 통과시킨다 */
+.scrollChip {
+  position: absolute;
+  top: calc(var(--header-height) + env(safe-area-inset-top) + 10px);
+  right: 12px;
+  z-index: 11;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--scroll-chip-bg);
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 16px;
+  pointer-events: none;
+}
+
+.newAnswerButton {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 2px 10px rgba(31, 58, 77, 0.18);
+  cursor: pointer;
+}

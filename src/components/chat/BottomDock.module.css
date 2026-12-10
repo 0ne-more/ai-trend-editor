@@ -1,0 +1,145 @@
+/* 하단 고정 영역: 키보드·안전 영역 위에 둔다 */
+.dock {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.dock > * {
+  pointer-events: auto;
+}
+
+/* 추천 질문 패널: 흰색, 모서리 20px, 좌우 바깥 10px, 행 최소 44px */
+.suggestions {
+  list-style: none;
+  margin: 0 10px;
+  padding: 4px;
+  background: var(--surface);
+  border-radius: var(--radius-panel);
+}
+
+.suggestions li + li {
+  border-top: 1px solid #eef2f5;
+}
+
+.suggestion {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 14px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  text-align: left;
+  font-size: 15px;
+  line-height: 21px;
+  word-break: keep-all;
+  cursor: pointer;
+}
+
+.suggestion:hover:not([aria-disabled="true"]) {
+  background: #f2f6f9;
+}
+
+.suggestion[aria-disabled="true"] {
+  color: #9aa7b0;
+  cursor: not-allowed;
+}
+
+/* 입력창: 반투명 청색 캡슐 */
+.composer {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  min-height: 48px;
+  margin: 0 12px;
+  padding: 5px;
+  background: var(--composer-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  backdrop-filter: blur(14px) saturate(1.15);
+}
+
+.composer:focus-within {
+  border-color: rgba(20, 92, 168, 0.45);
+}
+
+.iconButton {
+  position: relative;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* 시각 크기는 36px, 실제 터치 영역은 44px */
+.iconButton::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+}
+
+.plusButton {
+  composes: iconButton;
+  background: var(--surface);
+  color: var(--text-primary);
+}
+
+.plusButton svg {
+  transition: transform 160ms ease;
+}
+
+.plusOpen {
+  transform: rotate(45deg);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  max-height: 120px;
+  padding: 7px 4px;
+  border: 0;
+  background: transparent;
+  resize: none;
+  outline: none;
+  font-size: 16px; /* iOS 입력 확대 방지 */
+  line-height: 22px;
+}
+
+.input::placeholder {
+  color: var(--text-placeholder);
+}
+
+.sendButton {
+  composes: iconButton;
+  background: rgba(255, 255, 255, 0.55);
+  color: #8193a0;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.sendButton:not(:disabled) {
+  background: var(--bubble-outgoing);
+  color: var(--bubble-outgoing-text);
+}
+
+.sendButton:disabled {
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plusButton svg,
+  .sendButton {
+    transition: none;
+  }
+}

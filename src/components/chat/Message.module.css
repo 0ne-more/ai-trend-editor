@@ -1,0 +1,258 @@
+/* 말풍선 공통 */
+.bubble {
+  position: relative;
+  min-width: 0;
+  border-radius: var(--radius-bubble);
+  overflow-wrap: anywhere;
+  word-break: keep-all;
+}
+
+.appear {
+  animation: appear 180ms ease-out;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.time {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 15px;
+  color: var(--text-time);
+  white-space: nowrap;
+}
+
+/* 내 말풍선: 오른쪽 정렬, 시각은 바깥 왼쪽 아래 */
+.userRow {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-end;
+  gap: 4px;
+  padding-right: 6px;
+}
+
+.userBubble {
+  max-width: 74%;
+  padding: 9px 12px;
+  background: var(--bubble-outgoing);
+  color: var(--bubble-outgoing-text);
+  border-top-right-radius: 4px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.userBubble::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -7px;
+  border-top: 9px solid var(--bubble-outgoing);
+  border-right: 8px solid transparent;
+}
+
+/* 에이전트 쪽: 프로필 + 이름 + 말풍선 열 */
+.agentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: var(--avatar-size);
+  height: var(--avatar-size);
+}
+
+.agentColumn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  max-width: calc(74% + 60px);
+  padding-left: 6px;
+}
+
+.agentColumnWide {
+  max-width: calc(84% + 60px);
+}
+
+.agentName {
+  margin-left: -6px;
+  font-size: 13px;
+  line-height: 17px;
+  color: var(--text-secondary);
+}
+
+.bubbleStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  max-width: 100%;
+}
+
+.bubbleLine {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.agentBubble {
+  /* 시각이 붙는 마지막 말풍선과 폭이 같도록 모든 말풍선이 시각 자리를 비워 둔다 */
+  max-width: calc(100% - 60px);
+  padding: 10px 12px;
+  background: var(--surface);
+  color: var(--text-primary);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+/* 첫 말풍선만 프로필을 향한 왼쪽 위 꼬리 */
+.withTail {
+  border-top-left-radius: 4px;
+}
+
+.withTail::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -7px;
+  border-top: 9px solid var(--surface);
+  border-left: 8px solid transparent;
+}
+
+/* 본문 줄 위계 */
+.plainText {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.structured {
+  display: flex;
+  flex-direction: column;
+}
+
+.structured p {
+  margin: 0;
+}
+
+.lineTitle {
+  font-weight: 700;
+  font-size: 16px;
+  line-height: 1.45;
+  margin-bottom: 4px !important;
+}
+
+.lineSubtitle {
+  font-weight: 700;
+  font-size: 15px;
+  margin-top: 8px !important;
+}
+
+.lineBody {
+  font-size: 16px;
+}
+
+.lineMeta {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.lineBody + .lineMeta {
+  margin-top: 6px !important;
+}
+
+.lineBlank {
+  height: 8px;
+}
+
+.link {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  overflow-wrap: anywhere;
+}
+
+/* 대기 표시: 회색 점 3개, 150ms 간격, 한 주기 약 1.2초 */
+.typingBubble {
+  padding: 12px 14px;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  height: 12px;
+}
+
+.dots span {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--typing-dot);
+  opacity: 0.35;
+  animation: dot 1.2s ease-in-out infinite;
+}
+
+.dots span:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.dots span:nth-child(3) {
+  animation-delay: 300ms;
+}
+
+@keyframes dot {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+  }
+  30% {
+    opacity: 1;
+  }
+}
+
+.slowNotice {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.failureBubble {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.retryButton {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 16px;
+  border: 1px solid #d5dde3;
+  border-radius: var(--radius-pill);
+  background: #f4f7f9;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .appear {
+    animation: none;
+  }
+
+  .dots span {
+    animation: none;
+    opacity: 0.7;
+  }
+}
