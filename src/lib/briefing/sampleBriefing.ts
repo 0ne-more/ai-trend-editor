@@ -17,3 +17,12 @@ export const SAMPLE_BRIEFING = `AI Trend Editor | 오늘의 AI 트렌드 및 주
 03. [비즈니스] 엔비디아, 분기보고서에 수출 규제와 클라우드 협력사 관련 위험 공시
 엔비디아는 미국 증권거래위원회에 제출한 분기보고서에서 수출 통제 위반과 관련해 상당한 벌금이 부과될 가능성을 밝혔습니다. 클라우드 협력사가 제3자에게 판매하지 못한 연산 용량을 엔비디아가 매입하기로 한 약정도 공개했습니다.techcrunch.com+1
 게시일: 2026-12-09(미국 동부시간, 한국시간 12-10) | 출처: 미국 증권거래위원회 공시`;
+
+// 목업 모드 화면 확인용: 출처에 원문 주소가 붙은 응답.
+// 주소는 각 기관의 목록 페이지이며 실제 기사 주소가 아니다.
+export const SAMPLE_BRIEFING_WITH_SOURCES = SAMPLE_BRIEFING.replace(
+  "출처: 구글 클라우드 공식 블로그",
+  "출처: 구글 클라우드 공식 블로그 (https://cloud.google.com/blog)",
+)
+  .replace("출처: 메타 한국 뉴스룸", "출처: 메타 한국 뉴스룸 (https://about.fb.com/ko/news/)")
+  .replace("출처: 미국 증권거래위원회 공시", "출처: 미국 증권거래위원회 공시 (https://www.sec.gov/)");

@@ -5,7 +5,7 @@ import { readAgentMode, UPSTREAM_TIMEOUT_MS } from "@/lib/server/env";
 import { createInflightRegistry } from "@/lib/server/inflight";
 import { createRateLimiter } from "@/lib/server/rateLimiter";
 import { parseChatRequest } from "@/lib/server/requestSchema";
-import { SAMPLE_BRIEFING } from "@/lib/briefing/sampleBriefing";
+import { SAMPLE_BRIEFING_WITH_SOURCES } from "@/lib/briefing/sampleBriefing";
 
 // 60초를 넘는 응답을 지원하기 위해 함수 실행 시간을 늘린다(Vercel 기준 최대 300초).
 export const maxDuration = 300;
@@ -37,7 +37,7 @@ async function runAgent(message: string): Promise<string> {
   const mode = readAgentMode();
   if (mode.kind === "mock") {
     await wait(mode.delayMs);
-    return SAMPLE_BRIEFING;
+    return SAMPLE_BRIEFING_WITH_SOURCES;
   }
   if (mode.kind === "unconfigured") {
     throw new AgentError("upstream", "서버에 AGENT_API_KEY가 설정되지 않았습니다.", 500);
