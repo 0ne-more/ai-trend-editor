@@ -29,6 +29,26 @@ describe("tokenizeInline", () => {
     ]);
   });
 
+  it("이름에 괄호가 있는 마크다운 링크 여러 개를 각각 링크로 만든다", () => {
+    const line =
+      "출처: [Google Blog(Sundar Pichai)](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/), " +
+      "[Google Cloud Blog(Thomas Kurian)](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)";
+    expect(tokenizeInline(line)).toEqual([
+      { type: "text", text: "출처: " },
+      {
+        type: "link",
+        text: "Google Blog(Sundar Pichai)",
+        href: "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      },
+      { type: "text", text: ", " },
+      {
+        type: "link",
+        text: "Google Cloud Blog(Thomas Kurian)",
+        href: "https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent",
+      },
+    ]);
+  });
+
   it("프로토콜 없는 평문 도메인은 주소를 추측해 링크로 만들지 않는다", () => {
     expect(tokenizeInline("공개했습니다.cloud.google.com+1")).toEqual([
       { type: "text", text: "공개했습니다.cloud.google.com+1" },

@@ -19,10 +19,12 @@ export const SAMPLE_BRIEFING = `AI Trend Editor | 오늘의 AI 트렌드 및 주
 게시일: 2026-12-09(미국 동부시간, 한국시간 12-10) | 출처: 미국 증권거래위원회 공시`;
 
 // 목업 모드 화면 확인용: 출처에 원문 주소가 붙은 응답.
-// 주소는 각 기관의 목록 페이지이며 실제 기사 주소가 아니다.
+// 01은 권장 출력 형식 `[출처명(작성자)](원문 URL), ...` 예시(사용자 제공 주소),
+// 02·03은 '이름 (URL)' 형식이며 주소는 각 기관의 목록 페이지다(실제 기사 주소 아님).
 export const SAMPLE_BRIEFING_WITH_SOURCES = SAMPLE_BRIEFING.replace(
   "출처: 구글 클라우드 공식 블로그",
-  "출처: 구글 클라우드 공식 블로그 (https://cloud.google.com/blog)",
+  "출처: [Google Blog(Sundar Pichai)](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/), " +
+    "[Google Cloud Blog(Thomas Kurian)](https://cloud.google.com/blog/products/ai-machine-learning/whats-new-gemini-agent)",
 )
   .replace("출처: 메타 한국 뉴스룸", "출처: 메타 한국 뉴스룸 (https://about.fb.com/ko/news/)")
   .replace("출처: 미국 증권거래위원회 공시", "출처: 미국 증권거래위원회 공시 (https://www.sec.gov/)");

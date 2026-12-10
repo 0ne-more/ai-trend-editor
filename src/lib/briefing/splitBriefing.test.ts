@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { splitBriefing } from "./splitBriefing";
 import { SAMPLE_BRIEFING } from "./sampleBriefing";
+import { REAL_DAILY_BRIEFING } from "./__fixtures__/realDailyBriefing";
 
 const issue = (n: number) =>
   `${String(n).padStart(2, "0")}. [서비스] 이슈 ${n}\n본문 ${n}\n게시일: 2026-12-10 | 출처: 출처 ${n}`;
@@ -78,6 +79,27 @@ describe("splitBriefing", () => {
     const blocks = splitBriefing(text);
     expect(blocks[1].startsWith("03.")).toBe(true);
     expect(blocks[2].startsWith("01.")).toBe(true);
+  });
+
+  it("실제 응답 형식(구분선 없이 '## 01. 분류 제목')을 개요 + 이슈 3개로 나눈다", () => {
+    const blocks = splitBriefing(REAL_DAILY_BRIEFING);
+    expect(blocks).toHaveLength(4);
+    expect(blocks[0].startsWith("# AI Trend Editor")).toBe(true);
+    expect(blocks[0]).toContain("## 오늘의 주요 흐름");
+    expect(blocks[1].startsWith("## 01. 서비스 Meta")).toBe(true);
+    expect(blocks[2].startsWith("## 02. 서비스 Google")).toBe(true);
+    expect(blocks[3].startsWith("## 03. 주요 이슈 Anthropic")).toBe(true);
+    expect(blocks[1]).toContain("출처: Meta 소개(한국어 뉴스룸)");
+  });
+
+  it("마크다운 제목 + 번호 줄('### 1. 제목')도 이슈 경계로 본다", () => {
+    const text = "개요\n### 1. 첫 이슈\n본문\n### 2. 둘째 이슈\n본문";
+    expect(splitBriefing(text)).toEqual(["개요", "### 1. 첫 이슈\n본문", "### 2. 둘째 이슈\n본문"]);
+  });
+
+  it("번호 없는 마크다운 소제목('## 오늘의 주요 흐름')은 경계가 아니다", () => {
+    const text = "# 제목\n## 오늘의 주요 흐름\n요약";
+    expect(splitBriefing(text)).toEqual([text]);
   });
 
   it("빈 문자열이나 공백뿐인 응답은 빈 배열이다", () => {
